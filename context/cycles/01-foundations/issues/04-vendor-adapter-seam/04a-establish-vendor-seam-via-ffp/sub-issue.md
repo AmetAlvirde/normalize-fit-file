@@ -1,4 +1,4 @@
-# Sub-issue #05 — Establish the vendor seam via FFP
+# Sub-issue #04a — Establish the vendor seam via FFP
 
 Parent: [#04 Vendor adapter seam](../issue.md) · Cycle: `01-foundations`.
 
@@ -192,5 +192,5 @@ No new mocks. All tests use plain object literals as `Extracted` bundles.
 
 ## Dependencies
 
-- None on other sub-issues. This is the first slice; sub-issue #06 depends
+- None on other sub-issues. This is the first slice; sub-issue #04b depends
   on this one.

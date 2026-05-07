@@ -169,4 +169,37 @@ describe("runCompareCli", () => {
     await expect(runCompareCli(["only.json"])).rejects.toThrow("exit");
     expect(codes).toEqual([1]);
   });
+
+  test("prints unchanged console summary structure", async () => {
+    const aPath = join(tmpDir, "summary-a.json");
+    const bPath = join(tmpDir, "summary-b.json");
+    const fixture = minimalFixture({
+      session: { avgHeartRate: 145 },
+      records: [{ timestamp: "2020-01-01T00:00:00.000Z", heartRate: 120 }],
+    });
+    writeFileSync(aPath, JSON.stringify(fixture), "utf-8");
+    writeFileSync(bPath, JSON.stringify(fixture), "utf-8");
+
+    const lines: string[] = [];
+    const originalLog = console.log;
+    console.log = (...args: unknown[]) => {
+      lines.push(args.map(String).join(" "));
+    };
+    try {
+      await runCompareCli([aPath, bPath]);
+    } finally {
+      console.log = originalLog;
+    }
+
+    expect(lines.some((l) => l.includes("Comparison complete"))).toBe(true);
+    expect(lines.some((l) => l.includes("Field coverage (unique keys per category)"))).toBe(
+      true
+    );
+    expect(lines.some((l) => l.includes("Value agreement (scalars)"))).toBe(true);
+    expect(lines.some((l) => l.includes("Record completeness"))).toBe(true);
+    expect(lines.some((l) => l.includes("Data type quality (fields with differing types)"))).toBe(
+      true
+    );
+    expect(lines.some((l) => l.includes("Report written to"))).toBe(true);
+  });
 });

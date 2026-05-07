@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Cycle:** `01-foundations` · Parent issue: `#04 Vendor adapter seam`  
-**Committed:** Sub-issue #05 (FFP slice)
+**Committed:** Sub-issue #04a (FFP slice; originally numbered #05)
 
 ---
 
@@ -62,7 +62,7 @@ All new types (`Pass`, `Extracted`) remain **internal** — not exported from
 ## Consequences
 
 - `src/parse-ffp.ts` reads top-to-bottom as `parse → extract → assemble`.
-- `src/parse-garmin.ts` will read the same way after sub-issue #06 lands.
+- `src/parse-garmin.ts` reads the same way after sub-issue #04b.
 - Combined LOC of the two adapter files decreases versus the pre-#04 baseline.
 - Any future adapter (e.g. a third FIT parser) routes through `assembleNormalized`
   and supplies its own `Pass[]`. No registry change needed until a third adapter
@@ -90,7 +90,7 @@ which field shape to expect, weakening locality.
 
 ---
 
-## Amendment — sub-issue #06 (Migrate Garmin through the seam)
+## Amendment — sub-issue #04b (Migrate Garmin through the seam; originally numbered #06)
 
 **`Extracted.software` widened to `Record<string, unknown>[] | undefined`.**
 

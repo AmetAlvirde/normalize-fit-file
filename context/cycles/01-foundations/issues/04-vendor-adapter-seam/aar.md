@@ -1,23 +1,23 @@
 # AAR — Parent issue #04: Vendor adapter seam
 
 1. **Did it go as planned? Yes** — two clean vertical slices, each leaving the
-   package publishable and all tests green. The plan to decompose #06 only after
-   #05 landed worked: the Garmin extractor interface was written against a real,
+   package publishable and all tests green. The plan to decompose #04b only after
+   #04a landed worked: the Garmin extractor interface was written against a real,
    tested assembler rather than speculated types.
 
 2. **What changed from the parent issue plan:**
 
    - The `Extracted.software` type was widened from a single object to an array
      (`Record<string, unknown>[] | undefined`) to preserve all Garmin software
-     rows. This was an open question flagged by #05 and resolved by #06 with
+     rows. This was an open question flagged by #04a and resolved by #04b with
      Alternative A (see ADR-0001 amendment). The seam shape is otherwise
      unchanged.
    - The Garmin smoke test was not added — no Garmin-decoded `.fit` fixture is
-     available. Noted in the #06 AAR carry-forward.
+     available. Noted in the #04b AAR carry-forward.
 
 3. **ADRs made during this parent issue:**
 
-   - ADR-0001 — Vendor adapter seam (accepted in #05, amended in #06).
+   - ADR-0001 — Vendor adapter seam (accepted in #04a, amended in #04b).
      See `context/adr/README.md`.
 
 4. **New considerations or constraints surfaced:**
@@ -33,8 +33,8 @@
    - Both slices were straightforward rewires. The key risk in each was
      behavioral fidelity; both resolved it through executable tests rather
      than manual inspection.
-   - The `software` type change in #06 is the only case where the intermediate
-     shape (`Extracted`) itself changed post-#05. Future adapters should audit
+   - The `software` type change in #04b is the only case where the intermediate
+     shape (`Extracted`) itself changed post-#04a. Future adapters should audit
      their message families against `Extracted` before implementation.
 
 6. **Carry-forward — flags to write in the cycle, notes for the PRD AAR:**
