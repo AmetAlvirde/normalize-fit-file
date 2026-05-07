@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.5.0] - 2026-05-07
+
+### Added
+
+- **CLI option parsing**: Introduces one internal option-spec parser shared by `parse-ffp`, `parse-garmin`, and `compare`. This is an additive minor with no CLI flag or default-output-path changes.
+
 ## [1.4.0] - 2026-05-07
 
 ### Added

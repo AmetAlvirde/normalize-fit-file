@@ -44,6 +44,11 @@ npx normalize-fit-file compare <fileA> <fileB> [options]
 Use `npx normalize-fit-file help` (or `-h`, `--help`) for usage. **Bun** users
 can run the same with `bunx normalize-fit-file …`.
 
+Options with values accept either separated or equals syntax: `--format yaml`,
+`--format=yaml`, `-f yaml`, and `-f=yaml` are equivalent. All subcommands share
+the same internal option-spec parser for format inference, output-path defaults,
+and directory-vs-file output handling.
+
 ### Options: `parse-ffp` and `parse-garmin`
 
 | Option                    | Meaning                                                                                                                                                                                                                        |
@@ -99,7 +104,9 @@ npx normalize-fit-file parse-ffp path/to/activity.fit --sample 10
 bun run parse:ffp -- path/to/activity.fit --sample 10
 ```
 
-That keeps every 10th record (see [`parseCliArgs`](src/cli/fit-path.ts)).
+That keeps every 10th record (see the CLI option specs in
+[`src/cli/fit-path.ts`](src/cli/fit-path.ts) and the shared parser in
+[`src/cli/option-spec.ts`](src/cli/option-spec.ts)).
 
 ## Optional: Garmin SDK parse (reference / comparison)
 
