@@ -127,9 +127,11 @@ _None. User stories cover the contact points._
 
 ## Open questions
 
-- **RESOLVE THROUGH IMPLEMENTATION — `compare.ts` carve-up.** Exact module
-  split (`compare/coverage.ts`, `compare/values.ts`, `compare/types.ts`,
-  `compare/render.ts`?) is a code-shape decision best made while moving code.
+- **RESOLVED 2026-05-07 — `compare.ts` carve-up.** Kept the typed diff
+  computation in `src/cli/compare-report.ts`, moved label application to
+  `src/cli/compare-labels.ts`, moved console output to
+  `src/cli/compare-render.ts`, and left `src/cli/compare.ts` as the thin CLI
+  orchestrator.
 - **RESOLVE THROUGH IMPLEMENTATION — Option-spec shape.** Whether the unified
   CLI parser uses a declarative spec object, a small builder, or a tagged
   union becomes obvious once both subcommand families are expressed against it.

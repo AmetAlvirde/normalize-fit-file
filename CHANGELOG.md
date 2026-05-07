@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0] - 2026-05-07
+
+### Added
+
+- **`compare` CLI**: Introduces the internal typed compare report model with stable `a` / `b` keys, a single label-application boundary for JSON/YAML output, and a separate console-summary renderer. This is an additive minor with no consumer-visible report or CLI behavior change.
+
 ## [1.2.0] - 2026-04-17
 
 ### Changed

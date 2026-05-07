@@ -6,34 +6,34 @@ Companion sub-PRD: [`sub-prd.md`](./sub-prd.md).
 
 ## Acceptance criteria
 
-- [ ] A new internal type `CompareReport` carries the full diff using
+- [x] A new internal type `CompareReport` carries the full diff using
   stable internal keys (`a` / `b`) — no label strings present anywhere
   inside the type.
-- [ ] All compare computation produces a `CompareReport`. None of the
+- [x] All compare computation produces a `CompareReport`. None of the
   compute helpers receives, references, or builds property names from
   `labelA` / `labelB`.
-- [ ] A single boundary function `applyLabels(report, labelA, labelB)`
+- [x] A single boundary function `applyLabels(report, labelA, labelB)`
   produces the user-visible label-keyed shape consumed by `writeOutput`.
   This is the only place in the codebase where label strings construct
   property names.
-- [ ] `src/cli/compare.ts` is split so that diff computation, label
+- [x] `src/cli/compare.ts` is split so that diff computation, label
   application, and console rendering live in distinct modules.
   `compare.ts` itself is no longer a single file > 500 lines.
-- [ ] None of the new types or functions (`CompareReport`,
+- [x] None of the new types or functions (`CompareReport`,
   `applyLabels`, any helper) are exported from `src/index.ts`.
-- [ ] **Behavior preservation, byte-for-byte (modulo `generatedAt`).**
+- [x] **Behavior preservation, byte-for-byte (modulo `generatedAt`).**
   Existing `src/cli/compare.test.ts` passes **unchanged**, with no
   weakened assertions.
-- [ ] New tests added at the seam: `applyLabels` against fixture
+- [x] New tests added at the seam: `applyLabels` against fixture
   `CompareReport` values; the typed compute helpers tested directly
   against `NormalizedFitData` fixtures (without the label boundary).
-- [ ] Console output produced by `runCompareCli` is unchanged in
+- [x] Console output produced by `runCompareCli` is unchanged in
   format and content.
-- [ ] `context/adr/0002-stable-internal-report-keys.md` written, the
+- [x] `context/adr/0002-stable-internal-report-keys.md` written, the
   ADR index in `context/adr/README.md` updated (move from "Planned" to
   "Index"), and the `Internal keys (a/b)` and `Label boundary` terms
   added to `context/ubiquitous-language.md`.
-- [ ] `tsc --noEmit` passes; package builds with `tsup` unchanged.
+- [x] `tsc --noEmit` passes; package builds with `tsup` unchanged.
 
 ## Implementation approach
 

@@ -216,39 +216,39 @@ each one already isolates a single concern.
 
 ## Acceptance criteria
 
-- [ ] New module `src/cli/compare-labels.ts` exports `applyLabels`
+- [x] New module `src/cli/compare-labels.ts` exports `applyLabels`
   with the same signature as today's `compare-report.ts` export.
   `applyLabels` is **removed** from `compare-report.ts` (the function
   body is moved verbatim, not duplicated).
-- [ ] New module `src/cli/compare-render.ts` exports
+- [x] New module `src/cli/compare-render.ts` exports
   `renderCompareSummary(report, labels, outputPath)`. The function
   body is moved verbatim from the inline rendering block in today's
   `runCompareCli`.
-- [ ] `src/cli/compare.ts` is reduced to the orchestrator: imports
+- [x] `src/cli/compare.ts` is reduced to the orchestrator: imports
   `buildCompareReport`, `applyLabels`, `renderCompareSummary`, and
   reads `parseCompareArgs → load → buildCompareReport → applyLabels →
   writeOutput → renderCompareSummary` with no logic in between.
-- [ ] No new names appear in `src/index.ts`. `applyLabels`,
+- [x] No new names appear in `src/index.ts`. `applyLabels`,
   `renderCompareSummary`, and the helper types remain internal.
-- [ ] `src/cli/compare.test.ts` passes **unchanged**. The existing
+- [x] `src/cli/compare.test.ts` passes **unchanged**. The existing
   stdout-structure assertion is the regression guard for the renderer
   move; the JSON / YAML output assertions guard the `applyLabels`
   move.
-- [ ] `src/cli/compare-report.test.ts`'s `buildCompareReport` test
+- [x] `src/cli/compare-report.test.ts`'s `buildCompareReport` test
   cases pass unchanged. The four `applyLabels` cases either (a) stay
   in this file (with the import path updated to `./compare-labels`),
   or (b) move verbatim into a new `compare-labels.test.ts` — no
   assertion is weakened either way. The byte-for-byte JSON regression
   test in particular keeps its literal expected string.
-- [ ] `tsc --noEmit` passes.
-- [ ] `bun test` passes locally.
+- [x] `tsc --noEmit` passes.
+- [x] `bun test` passes locally.
 - [ ] **Closure tasks for parent #5 / tag `1.4.0`:**
-  - [ ] `CHANGELOG.md` entry under `1.4.0` describes the typed compare
+  - [x] `CHANGELOG.md` entry under `1.4.0` describes the typed compare
     report introduction (additive minor; no consumer-visible behavior
     change).
-  - [ ] Parent #5's acceptance criteria checklist is fully ticked in
+  - [x] Parent #5's acceptance criteria checklist is fully ticked in
     `context/cycles/01-foundations/issues/05-typed-compare-report/issue.md`.
-  - [ ] If the cycle PRD or `context/cycles/01-foundations/cycle.md`
+  - [x] If the cycle PRD or `context/cycles/01-foundations/cycle.md`
     tracks parent-issue status, mark #5 done there too.
   - [ ] Tag `1.4.0` is cut after this slice lands (the tag itself is a
     user action, not part of the diff — flag it on PR description).

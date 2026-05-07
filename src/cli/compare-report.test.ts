@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { NormalizedFitData } from "../normalize";
-import { applyLabels, buildCompareReport, type CompareReport } from "./compare-report";
+import { applyLabels } from "./compare-labels";
+import { buildCompareReport, type CompareReport } from "./compare-report";
 
 const empty: NormalizedFitData = {
   metadata: {},
