@@ -239,13 +239,13 @@ to B.
 
 ## Acceptance criteria
 
-- [ ] New module created exposing `CompareReport` and the helper types
+- [x] New module created exposing `CompareReport` and the helper types
   (`CoverageRow`, `ScalarMismatch`, `RecordMismatch`, `SideCompleteness`,
   `TypeQualityRow`), plus `buildCompareReport` and `applyLabels`.
   Module name finalizable during implementation; `compare-report.ts`
   is the proposed name.
-- [ ] None of the new names appear in `src/index.ts`.
-- [ ] `src/cli/compare.ts` is rewired:
+- [x] None of the new names appear in `src/index.ts`.
+- [x] `src/cli/compare.ts` is rewired:
   - `runCompareCli` reads as `load → buildCompareReport → applyLabels
     → writeOutput`, with no logic between `load` and `buildCompareReport`
     other than `generatedAt`/`sources` plumbing, and no logic between
@@ -264,9 +264,9 @@ to B.
     slice. Whether it reads from the internal `CompareReport` plus
     `(labelA, labelB)` or from the labeled output is the
     implementer's call (see open question above).
-- [ ] `src/cli/compare.test.ts` passes **unchanged**. No assertion is
+- [x] `src/cli/compare.test.ts` passes **unchanged**. No assertion is
   weakened, no fixture is altered.
-- [ ] New tests added at the seam (placement: a new
+- [x] New tests added at the seam (placement: a new
   `src/cli/compare-report.test.ts` is preferred):
   - `buildCompareReport` builds the canonical empty report from two
     empty `NormalizedFitData` inputs.
@@ -281,18 +281,18 @@ to B.
     as a fixture). Or equivalently, an existing pair of normalized
     files run through `runCompareCli` produces a JSON file that
     matches a frozen expected output (modulo `generatedAt`).
-- [ ] Console output produced by `runCompareCli` is unchanged. Add
+- [x] Console output produced by `runCompareCli` is unchanged. Add
   a minimal test that captures stdout for a known input pair and
   asserts the structure (block headings, line counts) — not exact
   formatting of float values. (Or, if the implementer judges it more
   reliable, snapshot the stdout once with `generatedAt` already
   preserved as constant by injection.)
-- [ ] `tsc --noEmit` passes.
-- [ ] `bun test` passes locally.
-- [ ] `context/adr/0002-stable-internal-report-keys.md` written.
-- [ ] `context/adr/README.md` updated: ADR-0002 moved from "Planned"
+- [x] `tsc --noEmit` passes.
+- [x] `bun test` passes locally.
+- [x] `context/adr/0002-stable-internal-report-keys.md` written.
+- [x] `context/adr/README.md` updated: ADR-0002 moved from "Planned"
   to "Index".
-- [ ] `context/ubiquitous-language.md` updated: add **Internal keys
+- [x] `context/ubiquitous-language.md` updated: add **Internal keys
   (`a`/`b`)** and **Label boundary** under the Comparison section.
 
 ## Proposed tests

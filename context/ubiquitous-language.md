@@ -35,6 +35,12 @@ that surrounds them.
 - **Label** — a human-readable name for one side of a comparison, derived
   from the input file's basename (e.g. `race-garmin`). Labels appear in
   the report's external shape; internal computation uses stable `a`/`b`.
+- **Internal keys (`a`/`b`)** — fixed property names used by comparison
+  computation inside `CompareReport` (`sources.a`, `recordCompleteness.b`,
+  `aOnly`/`bOnly`, `aTypes`/`bTypes`). They are stable and label-agnostic.
+- **Label boundary** — the single `applyLabels(report, labelA, labelB)` step
+  that rewrites internal `a`/`b`-based keys into user-visible label-keyed
+  fields without changing report structure or values.
 - **Float tolerance** — fixed 0.001 for numeric value agreement.
 
 ## Vendors

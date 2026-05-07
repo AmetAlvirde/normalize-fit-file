@@ -76,30 +76,37 @@ The package is publishable and tests pass after each sub-issue. Tag
 
 ## Flags
 
-- [ ] **Behavior preservation is load-bearing.** The package's one real
+- [x] **Behavior preservation is load-bearing.** The package's one real
   consumer reads the JSON/YAML report. Property names, types, and key
   order (where it exists today) must be byte-for-byte unchanged. The
   existing `compare.test.ts` is the regression guard; if any assertion
   needs to change to make a refactor pass, that change must be flagged
-  to the user before proceeding. Resolve through implementation.
+  to the user before proceeding. Resolve through implementation.  
+  Resolved in sub-issue #6: `compare.test.ts` passed unchanged and
+  `applyLabels` has a byte-for-byte JSON string regression test.
 
-- [ ] **Console output preservation.** The summary printed by
+- [x] **Console output preservation.** The summary printed by
   `runCompareCli` to stdout has a specific shape (field coverage block,
   value agreement block, record completeness block, type quality
   block). Behavior preservation extends to console output. There is no
   dedicated test for the console block today; #6 should add a minimal
   one (capturing stdout once and asserting structure, not exact bytes
-  for `generatedAt`-adjacent values). Resolve through implementation.
+  for `generatedAt`-adjacent values). Resolve through implementation.  
+  Resolved in sub-issue #6: stdout is captured and section headings are
+  asserted in `src/cli/compare.test.ts`.
 
-- [ ] **`CompareReport` shape decision — `a`/`b` as object keys vs.
+- [x] **`CompareReport` shape decision — `a`/`b` as object keys vs.
   positional fields.** Two options: (a) every paired value lives in an
   object `{ a, b }`; (b) paired values live as sibling properties named
   `a` and `b` at the same nesting level (mirroring how today's labels
   are sibling properties). Decide in #6's design-it-twice. ADR-0002
-  records the chosen shape. Resolve in #6.
+  records the chosen shape. Resolve in #6.  
+  Resolved in sub-issue #6: chose sibling internal keys (`a`/`b`) and
+  codified in `context/adr/0002-stable-internal-report-keys.md`.
 
-- [ ] **Module-name flag for the new type's home.** `compare-report.ts`,
+- [x] **Module-name flag for the new type's home.** `compare-report.ts`,
   `compare-types.ts`, or co-locate inside an eventual `compare/`
   directory. Implementer's choice in #6; if #6 lands the type in a
   flat file, #7 may relocate it as part of the carve-up. The naming
-  is non-load-bearing.
+  is non-load-bearing.  
+  Resolved in sub-issue #6: landed in `src/cli/compare-report.ts`.
