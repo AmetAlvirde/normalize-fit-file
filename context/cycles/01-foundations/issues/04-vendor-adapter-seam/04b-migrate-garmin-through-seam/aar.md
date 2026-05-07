@@ -1,4 +1,8 @@
-# AAR — Sub-issue #06: Migrate Garmin through the seam
+# AAR — Sub-issue #04b: Migrate Garmin through the seam
+
+> Note (2026-05-07): originally numbered `#06`. Renumbered to `#04b` to keep
+> sub-issues nested under parent `#04`; cycle parent numbering resumes at
+> `#5` for the next parent issue.
 
 1. **Did it go as planned? Yes** — all acceptance criteria met in a single
    implementation pass. The rewire was mechanical once the software-widening
@@ -34,7 +38,7 @@
      scope. If a third adapter lands, the rule of three applies and extraction
      becomes worth doing.
 
-   - `parse-ffp.ts` went from 60 LOC (after #05) to 61 LOC (one line
+   - `parse-ffp.ts` went from 60 LOC (after #04a) to 61 LOC (one line
      changed to drop `[0]`, but the surrounding context gained a newline in
      the array return). Still 57 LOC below the pre-#04 baseline of 118.
 

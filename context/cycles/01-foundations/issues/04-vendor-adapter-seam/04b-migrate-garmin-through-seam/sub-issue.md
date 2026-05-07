@@ -1,4 +1,7 @@
-# Sub-issue #06 — Migrate Garmin through the seam
+# Sub-issue #04b — Migrate Garmin through the seam
+
+> Note (2026-05-07): originally numbered `#06`. Renumbered to `#04b`; cycle
+> parent numbering resumes at `#5` for the next parent issue.
 
 Parent: [#04 Vendor adapter seam](../issue.md) · Cycle: `01-foundations` ·
 Closes parent and unlocks tag `1.3.0`.
@@ -6,12 +9,12 @@ Closes parent and unlocks tag `1.3.0`.
 ## Description
 
 Route `normalizeGarmin` through the same `parse → extract → assemble`
-seam that `normalizeFFP` adopted in sub-issue #05. After this slice,
+seam that `normalizeFFP` adopted in sub-issue #04a. After this slice,
 `src/parse-garmin.ts` reads top-to-bottom in the same shape as
 `src/parse-ffp.ts`, with `GARMIN_PASSES: readonly Pass[] = []` declared
 next to `extractFromGarmin`.
 
-The slice resolves the open flag carried from #05: `Extracted.software`
+The slice resolves the open flag carried from #04a: `Extracted.software`
 must accept Garmin's multi-row reality without losing FFP's single-row
 shape, and without breaking either adapter's observable output.
 
@@ -39,7 +42,7 @@ passes, not to require them.
 
 All new types remain **internal** (not exported from `src/index.ts`).
 This slice modifies the existing `Extracted` shape and `assembleNormalized`
-behavior in one narrow spot; everything else stays as #05 left it.
+behavior in one narrow spot; everything else stays as #04a left it.
 
 ### Chosen design — Alternative A: widen `software` to an array
 
@@ -120,7 +123,7 @@ behavior is preserved, and the special case is no longer special.
 - For both adapters: `software === undefined` ⇒ no `_source: "software"`
   rows in `deviceInfo`. `software === []` ⇒ also no rows (empty iteration).
   `software` of length N ⇒ N rows, indexed 0..N-1. This is observable
-  parity with today's Garmin behavior and a strict superset of #05's
+  parity with today's Garmin behavior and a strict superset of #04a's
   single-row FFP behavior.
 
 ### Error modes
@@ -135,7 +138,7 @@ behavior is preserved, and the special case is no longer special.
 - **Alternative B — Keep `software` as single object; Garmin extractor
   takes `softwareMesgs[0]`.** Rejected: drops rows when a Garmin file
   emits more than one software entry. Behavior preservation is the
-  parent's load-bearing constraint (per parent flag and #05 AAR).
+  parent's load-bearing constraint (per parent flag and #04a AAR).
 
 - **Alternative C — Add a parallel `softwareRows` field, keep `software`
   as single object.** Rejected: two fields for one concern, with no
@@ -201,12 +204,12 @@ ADR amendment is small and the assembler change is localized to one
 - [ ] `tsc --noEmit` passes.
 - [ ] `bun test` passes locally.
 - [ ] Combined LOC of `src/parse-ffp.ts` + `src/parse-garmin.ts`
-  decreases versus the pre-parent baseline (`#04` start). #05 already
+  decreases versus the pre-parent baseline (`#04` start). #04a already
   cut `parse-ffp.ts` by 58 LOC; this slice must not erase that gain on
   net across the two files.
 - [ ] **Documentation**: `context/adr/0001-vendor-adapter-seam.md`
   amended in-place to reflect the `software` widening (a short
-  "Amendment — sub-issue #06" section). The decision itself does not
+  "Amendment — sub-issue #04b" section). The decision itself does not
   reverse — the seam shape is unchanged; only one field's type is broadened.
 - [ ] Parent issue #04's acceptance criteria fully satisfied; combined
   LOC criterion checked and recorded in the parent AAR.
@@ -274,7 +277,7 @@ No new mocks. All non-smoke tests use plain object literals.
 - **Modify** `src/normalize-shape.test.ts` — update the single-software
   test to array form; add multi-row and empty-array cases.
 - **Modify** `context/adr/0001-vendor-adapter-seam.md` — append
-  "Amendment — sub-issue #06" recording the `software` widening, with
+  "Amendment — sub-issue #04b" recording the `software` widening, with
   the rationale (Garmin parity without losing FFP fidelity).
 - **Untouched:**
   - `src/index.ts` — public exports unchanged. No new names exposed.
@@ -288,7 +291,7 @@ No new mocks. All non-smoke tests use plain object literals.
 
 ## Dependencies
 
-- **Upstream:** sub-issue #05 (the seam itself). Done.
+- **Upstream:** sub-issue #04a (the seam itself). Done.
 - **Downstream:** none. This slice closes parent #04. Cycle release
   `1.3.0` is tagged after this slice lands and the parent AAR is written.
 

@@ -1,4 +1,9 @@
-# AAR — Sub-issue #05: Establish the vendor seam via FFP
+# AAR — Sub-issue #04a: Establish the vendor seam via FFP
+
+> Note (2026-05-07): originally numbered `#05`. Renumbered to `#04a` to keep
+> sub-issues clearly nested under parent `#04`; cycle parent numbering resumes
+> at `#5` for the next parent issue. Historical references to `#05` and `#06`
+> in surrounding documents have been rewritten to `#04a` and `#04b`.
 
 ## 1. Did it go as planned?
 
@@ -39,14 +44,14 @@ This avoids introducing a `applyPassesToRow` function for a single call site.
 
 - The `Extracted.software` field is typed as a single object (`Record<string,
   unknown> | undefined`) to match FFP's shape. When the Garmin migration slice
-  (#06) lands, it must decide how to represent Garmin's `softwareMesgs` (an
+  (#04b) lands, it must decide how to represent Garmin's `softwareMesgs` (an
   array) through this field. Options: (a) keep `software` as a single object
   and take `softwareMesgs[0]`, matching today's Garmin behavior where multiple
   software rows collapse to a single `_source: "software"` entry at `_index: 0`;
   (b) expand `software` to an array — but this would change `assembleNormalized`
-  and require an ADR amendment. Sub-issue #06 should confirm which Garmin behavior
+  and require an ADR amendment. Sub-issue #04b should confirm which Garmin behavior
   today actually is before deciding.
 
-- Combined LOC check is a parent-level acceptance criterion; #05 alone reduced
+- Combined LOC check is a parent-level acceptance criterion; #04a alone reduced
   `parse-ffp.ts` from 118 LOC to 60 LOC (net −58). `parse-garmin.ts` unchanged
-  at 101 LOC. Final delta counted after #06 lands.
+  at 101 LOC. Final delta counted after #04b lands.
