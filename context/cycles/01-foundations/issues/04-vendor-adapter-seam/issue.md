@@ -6,24 +6,25 @@ Companion sub-PRD: [`sub-prd.md`](./sub-prd.md).
 
 ## Acceptance criteria
 
-- [ ] A new internal module exposes:
+- [x] A new internal module exposes:
   - `Extracted` — vendor-agnostic intermediate bundle type
   - `Pass` — `(rows) => rows` row-key transformation type
   - `applyPasses(rows, passes)` — runs an ordered pass list once
   - `assembleNormalized(extracted)` — builds `NormalizedFitData`
-- [ ] None of the new types are exported from `src/index.ts`.
-- [ ] `normalizeFFP` reads as `parse → extract → assemble`. Its
+- [x] None of the new types are exported from `src/index.ts`.
+- [x] `normalizeFFP` reads as `parse → extract → assemble`. Its
   per-adapter `Pass[]` is declared as a `const` next to the FFP extractor.
-- [ ] `normalizeGarmin` reads the same way, with `passes = []`.
-- [ ] All current tests under `src/**/*.test.ts` pass **unchanged**, with
+- [ ] `normalizeGarmin` reads the same way, with `passes = []`. _(sub-issue #06)_
+- [x] All current tests under `src/**/*.test.ts` pass **unchanged**, with
   no weakened assertions. Bun smoke test (`parse-ffp.smoke.test.ts`) still
   honors `FIT_SMOKE_FIXTURE`.
-- [ ] New tests added at the seam: `assembleNormalized` against fixture
+- [x] New tests added at the seam: `assembleNormalized` against fixture
   `Extracted` bundles; `applyPasses` ordering and pass-through-on-empty.
 - [ ] Combined LOC of `src/parse-ffp.ts` + `src/parse-garmin.ts` decreases
-  versus the pre-parent baseline (a success metric from the cycle PRD).
-- [ ] `context/adr/0001-vendor-adapter-seam.md` written and indexed.
-- [ ] `tsc --noEmit` passes; package builds with `tsup` unchanged.
+  versus the pre-parent baseline. _(counted after #06 lands — #05 reduced
+  `parse-ffp.ts` by 58 LOC; `parse-garmin.ts` unchanged at 101 LOC)_
+- [x] `context/adr/0001-vendor-adapter-seam.md` written and indexed.
+- [x] `tsc --noEmit` passes; package builds with `tsup` unchanged.
 
 ## Implementation approach
 
@@ -31,8 +32,9 @@ Vertical slices, in dependency order. Only the next slice is decomposed in
 detail; later slices are written after the prior one lands so their
 interface design reflects code that exists, not code that is speculated.
 
-1. **Sub-issue #05 — Establish the seam via FFP.** See
-   [`05-establish-vendor-seam-via-ffp/sub-issue.md`](./05-establish-vendor-seam-via-ffp/sub-issue.md).
+1. **Sub-issue #05 — Establish the seam via FFP.** ✅ Done. See
+   [`05-establish-vendor-seam-via-ffp/sub-issue.md`](./05-establish-vendor-seam-via-ffp/sub-issue.md)
+   and [`05-establish-vendor-seam-via-ffp/aar.md`](./05-establish-vendor-seam-via-ffp/aar.md).
    Lands the new internal module (`Extracted`, `Pass`, `applyPasses`,
    `assembleNormalized`); rewires `normalizeFFP` through the seam;
    commits ADR-0001. `normalizeGarmin` is left untouched.
@@ -54,15 +56,33 @@ The package is publishable and tests pass after each sub-issue. Release
 
 ## Flags
 
-- **Behavior preservation is load-bearing.** The metadata-merge fallback
-  chains in `normalizeFFP` and `normalizeGarmin` differ today (FFP uses
-  `root.name` and `file0.timeCreated` fallbacks; Garmin uses `activity0.name`
-  and `activity0.timestamp`). The assembler must handle both source sets
-  faithfully. If unification turns out to require a behavioral change,
-  raise it before proceeding — that decision belongs in an ADR amendment,
-  not in implementation drift.
-- **Smoke test boundary.** `parse-ffp.smoke.test.ts` is gated by an env var
-  pointing to a real `.fit` file. Refactor must not change its public
-  contract; if behavior shifts on real input, surface it before merging.
-- **Open questions inherited from cycle PRD** — assembler test placement
-  is `RESOLVE THROUGH IMPLEMENTATION` and falls under sub-issue #05.
+- [x] **Behavior preservation is load-bearing.** Resolved in sub-issue #05.
+  The assembler uses optional `activities` and `rootName` fields on `Extracted`
+  to carry both fallback paths without collapsing them. FFP smoke test passed
+  against a real `.fit` fixture with no behavioral change. No ADR amendment
+  needed.
+- [x] **Smoke test boundary.** Resolved in sub-issue #05. `parseFitBuffer`
+  and `normalizeFFP` signatures unchanged; both smoke tests pass with the real
+  fixture.
+- [x] **Open questions — assembler test placement.** Resolved in sub-issue #05.
+  Placed in new `src/normalize-shape.test.ts` (10 tests covering `applyPasses`
+  and `assembleNormalized` via plain `Extracted` object literals).
+
+## Flag — [#05 → #06] `Extracted.software` type may need revisiting
+
+`Extracted.software` is typed as a single object (`Record<string, unknown> |
+undefined`) to match FFP's shape. Garmin's `softwareMesgs` is an array. When
+#06 migrates Garmin through the seam it must confirm which behavior today's
+`normalizeGarmin` actually produces for multiple software rows, then decide:
+
+- Take `softwareMesgs[0]` → keep `software` as a single object, no assembler
+  change.
+- Surface all rows → widen `software` to an array, update `assembleNormalized`,
+  and amend ADR-0001.
+
+Files to review:
+- `src/parse-garmin.ts` (current `softwareMesgs` handling)
+- `src/normalize-shape.ts` (`Extracted.software` declaration)
+- `context/adr/0001-vendor-adapter-seam.md`
+
+(See #05 AAR for full context)

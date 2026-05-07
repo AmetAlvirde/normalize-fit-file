@@ -5,13 +5,13 @@ context, and the result of a real trade-off. They are not change logs.
 
 ## Index
 
-_None committed yet._
+- **[ADR-0001 — Vendor adapter seam](./0001-vendor-adapter-seam.md).** Split
+  each vendor adapter into an extractor + a shared assembler that builds the
+  normalized shape. Drives parent P2 of cycle `01-foundations`. Accepted in
+  sub-issue #05.
 
 ## Planned (cycle `01-foundations`)
 
-- **ADR-0001 — Vendor adapter seam.** Split each vendor adapter into an
-  extractor + a shared assembler that builds the normalized shape. Drives
-  parent P2 of cycle `01-foundations`.
 - **ADR-0002 — Stable internal report keys with labels at the boundary.**
   The compare report computes against fixed internal keys (`a` / `b`)
   and applies user-facing labels in a single boundary step. Drives parent
