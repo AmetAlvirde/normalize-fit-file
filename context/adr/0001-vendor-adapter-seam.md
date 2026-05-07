@@ -87,3 +87,37 @@ A shared runner receives `passes` externally and applies them between extract
 and assemble. Rejected: contradicts the resolved constraint that pass list
 ownership is per-adapter. Moves the rename logic away from the code that knows
 which field shape to expect, weakening locality.
+
+---
+
+## Amendment — sub-issue #06 (Migrate Garmin through the seam)
+
+**`Extracted.software` widened to `Record<string, unknown>[] | undefined`.**
+
+The original type (`Record<string, unknown> | undefined`, singular) was shaped
+after FFP, which exposes `software` as a single object at the root of its
+parsed output. Garmin's SDK surfaces `softwareMesgs` as an array. Keeping the
+singular form would require the Garmin extractor to silently drop all but the
+first software row.
+
+**Decision:** widen to an array. `assembleNormalized` now iterates `software`
+and emits one `_source: "software"` row per element, each with `_index: i`.
+The assembler's `software == null` guard still short-circuits cleanly when the
+field is absent.
+
+**FFP impact (one line):** the FFP extractor previously wrapped the single
+raw object in `[obj]` and then indexed `[0]` back out. It now drops the `[0]`
+and yields the single-element array directly. End-to-end FFP behavior is
+unchanged (still one `_source: "software"` row at `_index: 0`).
+
+**Alternatives considered and rejected:**
+
+- *Take `softwareMesgs[0]`* — keeps the singular type but silently drops
+  rows when Garmin emits more than one software entry. Rejected: behavior
+  preservation is load-bearing.
+- *Add a parallel `softwareRows` field* — two fields for one concern, with
+  no caller distinguishing them. Rejected: adds Extracted surface area and a
+  branch in the assembler for no payoff.
+
+The seam shape is otherwise unchanged. `Pass`, `Extracted`, and
+`assembleNormalized` remain internal and non-exported.

@@ -104,12 +104,12 @@ describe("assembleNormalized", () => {
     expect(result.laps[1]?.lapIndex).toBe(2);
   });
 
-  test("deviceInfo — fileIds, devices, software, and deviceAuxBattery tagged with correct _source", () => {
+  test("deviceInfo — fileIds, devices, single-element software array, and deviceAuxBattery tagged correctly", () => {
     const result = assembleNormalized({
       ...EMPTY_EXTRACTED,
       fileIds: [{ manufacturer: "garmin" }],
       devices: [{ product: "forerunner" }],
-      software: { version: "1.0" },
+      software: [{ version: "1.0" }],
       deviceAuxBattery: [{ status: "good" }],
     });
     const bySource = Object.fromEntries(
@@ -119,5 +119,24 @@ describe("assembleNormalized", () => {
     expect(bySource["deviceInfo"]).toMatchObject({ product: "forerunner", _source: "deviceInfo", _index: 0 });
     expect(bySource["software"]).toMatchObject({ version: "1.0", _source: "software", _index: 0 });
     expect(bySource["deviceAuxBatteryInfo"]).toMatchObject({ status: "good", _source: "deviceAuxBatteryInfo", _index: 0 });
+  });
+
+  test("deviceInfo — two-element software array produces two rows with _index 0 and 1", () => {
+    const result = assembleNormalized({
+      ...EMPTY_EXTRACTED,
+      software: [{ version: "1.0" }, { version: "2.0" }],
+    });
+    const sw = result.deviceInfo.filter((d) => d._source === "software");
+    expect(sw).toHaveLength(2);
+    expect(sw[0]).toMatchObject({ _source: "software", _index: 0, version: "1.0" });
+    expect(sw[1]).toMatchObject({ _source: "software", _index: 1, version: "2.0" });
+  });
+
+  test("deviceInfo — empty software array produces no _source:software rows", () => {
+    const result = assembleNormalized({
+      ...EMPTY_EXTRACTED,
+      software: [],
+    });
+    expect(result.deviceInfo.filter((d) => d._source === "software")).toHaveLength(0);
   });
 });

@@ -14,15 +14,15 @@ Companion sub-PRD: [`sub-prd.md`](./sub-prd.md).
 - [x] None of the new types are exported from `src/index.ts`.
 - [x] `normalizeFFP` reads as `parse → extract → assemble`. Its
   per-adapter `Pass[]` is declared as a `const` next to the FFP extractor.
-- [ ] `normalizeGarmin` reads the same way, with `passes = []`. _(sub-issue #06)_
+- [x] `normalizeGarmin` reads the same way, with `passes = []`. _(sub-issue #06)_
 - [x] All current tests under `src/**/*.test.ts` pass **unchanged**, with
   no weakened assertions. Bun smoke test (`parse-ffp.smoke.test.ts`) still
   honors `FIT_SMOKE_FIXTURE`.
 - [x] New tests added at the seam: `assembleNormalized` against fixture
   `Extracted` bundles; `applyPasses` ordering and pass-through-on-empty.
-- [ ] Combined LOC of `src/parse-ffp.ts` + `src/parse-garmin.ts` decreases
-  versus the pre-parent baseline. _(counted after #06 lands — #05 reduced
-  `parse-ffp.ts` by 58 LOC; `parse-garmin.ts` unchanged at 101 LOC)_
+- [x] Combined LOC of `src/parse-ffp.ts` + `src/parse-garmin.ts` decreases
+  versus the pre-parent baseline. _(pre-#04: 118 + 101 = 219 LOC; after #06:
+  61 + 49 = 110 LOC; net −109)_
 - [x] `context/adr/0001-vendor-adapter-seam.md` written and indexed.
 - [x] `tsc --noEmit` passes; package builds with `tsup` unchanged.
 
@@ -68,7 +68,7 @@ The package is publishable and tests pass after each sub-issue. Release
   Placed in new `src/normalize-shape.test.ts` (10 tests covering `applyPasses`
   and `assembleNormalized` via plain `Extracted` object literals).
 
-## Flag — [#05 → #06] `Extracted.software` type may need revisiting
+## Flag — [#05 → #06] `Extracted.software` type may need revisiting ✅ Resolved in #06
 
 `Extracted.software` is typed as a single object (`Record<string, unknown> |
 undefined`) to match FFP's shape. Garmin's `softwareMesgs` is an array. When

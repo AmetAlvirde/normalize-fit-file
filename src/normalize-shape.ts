@@ -38,7 +38,7 @@ export type Extracted = {
   devices: Record<string, unknown>[];
   sports: Record<string, unknown>[];
   activities?: Record<string, unknown>[];
-  software?: Record<string, unknown> | undefined;
+  software?: Record<string, unknown>[];
   deviceAuxBattery?: Record<string, unknown>[];
   /**
    * Top-level `name` fallback used by the FFP path
@@ -94,11 +94,13 @@ export function assembleNormalized(extracted: Extracted): NormalizedFitData {
   ];
 
   if (software != null) {
-    deviceInfo.push({
-      _source: "software",
-      _index: 0,
-      ...objectToHybrid(software),
-    });
+    deviceInfo.push(
+      ...software.map((s, i) => ({
+        _source: "software",
+        _index: i,
+        ...objectToHybrid(s),
+      }))
+    );
   }
 
   if (deviceAuxBattery) {

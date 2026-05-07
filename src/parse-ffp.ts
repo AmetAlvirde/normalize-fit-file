@@ -31,7 +31,7 @@ function extractFromFfp(raw: Partial<FfpParsedFit>): Extracted {
     rawSoftware != null &&
     typeof rawSoftware === "object" &&
     !Array.isArray(rawSoftware)
-      ? applyPasses([rawSoftware as Record<string, unknown>], FFP_PASSES)[0]
+      ? applyPasses([rawSoftware as Record<string, unknown>], FFP_PASSES)
       : undefined;
 
   return {

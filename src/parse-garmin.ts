@@ -1,4 +1,10 @@
-import { type NormalizedFitData, objectToHybrid } from "./normalize";
+import { type NormalizedFitData } from "./normalize";
+import {
+  type Extracted,
+  type Pass,
+  applyPasses,
+  assembleNormalized,
+} from "./normalize-shape";
 
 function firstRecord(obj: unknown): Record<string, unknown> | undefined {
   if (obj == null) return undefined;
@@ -10,92 +16,34 @@ function firstRecord(obj: unknown): Record<string, unknown> | undefined {
 
 function asObjectArray(v: unknown): Record<string, unknown>[] {
   if (!Array.isArray(v)) return [];
-  return v.filter((x): x is Record<string, unknown> => x != null && typeof x === "object");
+  return v.filter(
+    (x): x is Record<string, unknown> => x != null && typeof x === "object"
+  );
+}
+
+const GARMIN_PASSES: readonly Pass[] = [];
+
+function extractFromGarmin(rawData: unknown): Extracted {
+  const root = firstRecord(rawData);
+  const messages = root?.messages;
+  const msg =
+    messages != null && typeof messages === "object"
+      ? (messages as Record<string, unknown[]>)
+      : ({} as Record<string, unknown[]>);
+
+  return {
+    sessions:         applyPasses(asObjectArray(msg.sessionMesgs),             GARMIN_PASSES),
+    laps:             applyPasses(asObjectArray(msg.lapMesgs),                 GARMIN_PASSES),
+    records:          applyPasses(asObjectArray(msg.recordMesgs),              GARMIN_PASSES),
+    fileIds:          applyPasses(asObjectArray(msg.fileIdMesgs),              GARMIN_PASSES),
+    devices:          applyPasses(asObjectArray(msg.deviceInfoMesgs),          GARMIN_PASSES),
+    sports:           applyPasses(asObjectArray(msg.sportMesgs),               GARMIN_PASSES),
+    activities:       applyPasses(asObjectArray(msg.activityMesgs),            GARMIN_PASSES),
+    software:         applyPasses(asObjectArray(msg.softwareMesgs),            GARMIN_PASSES),
+    deviceAuxBattery: applyPasses(asObjectArray(msg.deviceAuxBatteryInfoMesgs), GARMIN_PASSES),
+  };
 }
 
 export function normalizeGarmin(rawData: unknown): NormalizedFitData {
-  const root = firstRecord(rawData);
-  const messages = root?.messages;
-  if (!messages || typeof messages !== "object") {
-    return {
-      metadata: {},
-      deviceInfo: [],
-      session: {},
-      laps: [],
-      records: [],
-    };
-  }
-
-  const msg = messages as Record<string, unknown[]>;
-
-  const sessionMesgs = asObjectArray(msg.sessionMesgs);
-  const lapMesgs = asObjectArray(msg.lapMesgs);
-  const recordMesgs = asObjectArray(msg.recordMesgs);
-  const fileIdMesgs = asObjectArray(msg.fileIdMesgs);
-  const deviceInfoMesgs = asObjectArray(msg.deviceInfoMesgs);
-  const activityMesgs = asObjectArray(msg.activityMesgs);
-  const sportMesgs = asObjectArray(msg.sportMesgs);
-  const softwareMesgs = asObjectArray(msg.softwareMesgs);
-  const deviceAuxBattery = asObjectArray(msg.deviceAuxBatteryInfoMesgs);
-
-  const session0 = sessionMesgs[0];
-  const file0 = fileIdMesgs[0];
-  const activity0 = activityMesgs[0];
-  const sport0 = sportMesgs[0];
-
-  const metadata = {
-    ...objectToHybrid(file0),
-    ...objectToHybrid(activity0),
-    ...objectToHybrid(sport0),
-    sport: session0?.sport ?? sport0?.sport,
-    subSport: session0?.subSport ?? sport0?.subSport,
-    name: session0?.name ?? activity0?.name,
-    timestamp: session0?.timestamp ?? activity0?.timestamp,
-    totalTimerTime: session0?.totalTimerTime,
-    startTime: session0?.startTime,
-  } as NormalizedFitData["metadata"];
-
-  const deviceInfo: NormalizedFitData["deviceInfo"] = [
-    ...fileIdMesgs.map((d, i) => ({
-      _source: "fileId",
-      _index: i,
-      ...objectToHybrid(d),
-    })),
-    ...deviceInfoMesgs.map((d, i) => ({
-      _source: "deviceInfo",
-      _index: i,
-      ...objectToHybrid(d),
-    })),
-    ...softwareMesgs.map((d, i) => ({
-      _source: "software",
-      _index: i,
-      ...objectToHybrid(d),
-    })),
-    ...deviceAuxBattery.map((d, i) => ({
-      _source: "deviceAuxBatteryInfo",
-      _index: i,
-      ...objectToHybrid(d),
-    })),
-  ];
-
-  const session: NormalizedFitData["session"] = session0
-    ? { ...objectToHybrid(session0) }
-    : {};
-
-  const laps: NormalizedFitData["laps"] = lapMesgs.map((lap, i) => ({
-    lapIndex: i,
-    ...objectToHybrid(lap),
-  }));
-
-  const records: NormalizedFitData["records"] = recordMesgs.map((r) =>
-    objectToHybrid(r)
-  ) as NormalizedFitData["records"];
-
-  return {
-    metadata,
-    deviceInfo,
-    session,
-    laps,
-    records,
-  };
+  return assembleNormalized(extractFromGarmin(rawData));
 }
