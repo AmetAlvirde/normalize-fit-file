@@ -132,12 +132,13 @@ _None. User stories cover the contact points._
   `src/cli/compare-labels.ts`, moved console output to
   `src/cli/compare-render.ts`, and left `src/cli/compare.ts` as the thin CLI
   orchestrator.
-- **RESOLVE THROUGH IMPLEMENTATION — Option-spec shape.** Whether the unified
-  CLI parser uses a declarative spec object, a small builder, or a tagged
-  union becomes obvious once both subcommand families are expressed against it.
-- **RESOLVE THROUGH IMPLEMENTATION — Test placement for the assembler.**
-  Whether `assembleNormalized` gets its own test file or extends one of the
-  existing `parse-*.test.ts` suites.
+- **RESOLVED 2026-05-07 — Option-spec shape.** The unified CLI parser uses a
+  declarative `ParseSpec` object interpreted by `parseTokens` and
+  `resolveFormatAndOutput`. The builder and broader tagged-union alternatives
+  were rejected as unnecessary for the current two value-presence kinds.
+- **RESOLVED 2026-05-06 — Test placement for the assembler.**
+  `assembleNormalized` and `applyPasses` are covered in
+  `src/normalize-shape.test.ts` through plain `Extracted` object literals.
 
 _Three `MUST RESOLVE` questions (new-type visibility, release shape,
 pass-list location) were resolved on 2026-05-06 and moved into
