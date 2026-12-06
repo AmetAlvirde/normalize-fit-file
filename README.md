@@ -40,6 +40,9 @@ npx normalize-fit-file compare <fileA> <fileB> [options]
   **labels derived from each input filename** (basename without extension)—for
   example `race-garminOnly` / `race-ffpOnly` and per-field mismatch rows keyed
   by those labels (see the header comment in [`src/cli/compare.ts`](src/cli/compare.ts)).
+  When both inputs give the same label (e.g. `garmin/race.json` and
+  `ffp/race.json`), the labels become `race-a` / `race-b` so neither side is
+  overwritten in the report.
 
 Use `npx normalize-fit-file help` (or `-h`, `--help`) for usage. **Bun** users
 can run the same with `bunx normalize-fit-file …`.

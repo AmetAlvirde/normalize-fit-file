@@ -130,6 +130,15 @@ describe("parseCompareArgs", () => {
     expect(args.output).toBe(resolve(cwd, "comparison-report.json"));
   });
 
+  test("same basename in both inputs gets -a / -b suffixed labels", () => {
+    const dirs = parseCompareArgs(["garmin/race.json", "ffp/race.json"]);
+    expect(dirs.labelA).toBe("race-a");
+    expect(dirs.labelB).toBe("race-b");
+    const exts = parseCompareArgs(["race.json", "race.yaml"]);
+    expect(exts.labelA).toBe("race-a");
+    expect(exts.labelB).toBe("race-b");
+  });
+
   test("-f yaml and --format yaml with = syntax", () => {
     expect(parseCompareArgs(["a.json", "b.json", "-f", "yaml"]).format).toBe("yaml");
     expect(parseCompareArgs(["a.json", "b.json", "--format", "yaml"]).format).toBe("yaml");
