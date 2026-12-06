@@ -29,6 +29,18 @@ function labelFromPath(filePath: string): string {
 }
 
 /**
+ * Report labels for the two compare inputs. When both basenames give the same
+ * label (e.g. `garmin/race.json` vs `ffp/race.json`), the report keys would
+ * collide and side A would be overwritten, so `-a` / `-b` is appended.
+ */
+function compareLabels(fileA: string, fileB: string): { labelA: string; labelB: string } {
+  const labelA = labelFromPath(fileA);
+  const labelB = labelFromPath(fileB);
+  if (labelA !== labelB) return { labelA, labelB };
+  return { labelA: `${labelA}-a`, labelB: `${labelB}-b` };
+}
+
+/**
  * Inserts `-raw` before the file extension (e.g. `a.json` → `a-raw.json`).
  * Paths without a usable extension get `-raw` appended.
  */
@@ -168,8 +180,7 @@ export function parseCompareArgs(argv: string[]): CompareArgs {
   return {
     fileA,
     fileB,
-    labelA: labelFromPath(fileA),
-    labelB: labelFromPath(fileB),
+    ...compareLabels(fileA, fileB),
     format,
     output,
   };
